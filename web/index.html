@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PricingFocus — Free Pricing-Risk Snapshot</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <p class="eyebrow">PricingFocus</p>
+      <h1>Get a free, instant pricing-risk snapshot of your GovCon business.</h1>
+      <p class="subhead">Built from public federal contract data. No sales call required to see it.</p>
+    </header>
+
+    <section id="form-section" class="card">
+      <form id="snapshot-form" novalidate>
+        <div class="form-row">
+          <label class="field">
+            <span class="sr-only">Company name or UEI</span>
+            <input
+              type="text"
+              id="company"
+              name="company"
+              placeholder="Company name or UEI"
+              required
+              autocomplete="organization"
+            >
+          </label>
+          <label class="field">
+            <span class="sr-only">Work email</span>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="Work email"
+              required
+              autocomplete="email"
+            >
+          </label>
+          <button type="submit" id="submit-btn" class="btn-primary">
+            Run my free snapshot
+          </button>
+        </div>
+      </form>
+      <p class="trust">We only analyze publicly available data. Your report is emailed to you.</p>
+    </section>
+
+    <section id="loading-section" class="card state hidden" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p class="state-title">Analyzing your public contract footprint…</p>
+      <p class="state-detail">This usually takes 15–30 seconds.</p>
+    </section>
+
+    <section id="success-section" class="card state hidden" aria-live="polite">
+      <p class="eyebrow">Your snapshot</p>
+      <div class="score-display">
+        <span id="risk-score" class="score-number">—</span>
+        <span class="score-suffix">/10</span>
+      </div>
+      <p id="score-reason" class="score-reason"></p>
+      <p class="state-detail">Your full report is on its way to your inbox.</p>
+      <a id="calendly-cta" class="btn-primary" href="#" target="_blank" rel="noopener">
+        Book your free 20-minute Pricing Structure Review
+      </a>
+    </section>
+
+    <section id="error-section" class="card state hidden" aria-live="assertive">
+      <p id="error-message" class="error-text"></p>
+      <button type="button" id="retry-btn" class="btn-secondary">Try again</button>
+    </section>
+
+    <section id="thin-section" class="card state hidden" aria-live="polite">
+      <p class="state-title">Not enough public data for a confident score</p>
+      <p id="thin-message" class="state-detail"></p>
+      <a id="thin-calendly-cta" class="btn-primary" href="#" target="_blank" rel="noopener">
+        Book a free Pricing Structure Review
+      </a>
+    </section>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

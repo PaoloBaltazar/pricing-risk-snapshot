@@ -1,0 +1,6 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+pipeline_test_results.json
+.DS_Store
